@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>中国汽车市场数据可视化看板</title>
+  <link rel="stylesheet" href="./style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/echarts@5/dist/echarts.min.js"></script>
+</head>
+<body>
+  <header class="header">
+    <h1>中国汽车市场数据可视化（Python + JavaScript）</h1>
+    <p id="metaInfo"></p>
+  </header>
+
+  <main class="container">
+    <section class="section">
+      <h2>1) 市场整体趋势分析</h2>
+      <div class="kpi-grid">
+        <div class="kpi-card"><h3>最新月份总销量</h3><p id="kpiLatestSales">-</p></div>
+        <div class="kpi-card"><h3>最新月份同比增速</h3><p id="kpiLatestYoy">-</p></div>
+        <div class="kpi-card"><h3>最新年度总销量</h3><p id="kpiYearSales">-</p></div>
+        <div class="kpi-card"><h3>最新年度同比增速</h3><p id="kpiYearYoy">-</p></div>
+      </div>
+      <div class="chart-grid two">
+        <div id="marketArea" class="chart"></div>
+        <div id="marketBar" class="chart"></div>
+      </div>
+      <div id="marketYoy" class="chart"></div>
+      <div id="marketMom" class="chart"></div>
+    </section>
+
+    <section class="section">
+      <h2>2) 厂商竞争格局分析</h2>
+      <div class="chart-grid two">
+        <div>
+          <div id="shareYearButtons" class="year-buttons"></div>
+          <div id="sharePie" class="chart"></div>
+        </div>
+        <div>
+          <div id="pairBrandButtons" class="year-buttons"></div>
+          <div id="pairHint" class="pair-hint">请选择两个厂商进行对比</div>
+          <div id="pairCompare" class="chart"></div>
+        </div>
+      </div>
+      <div id="factionYearButtons" class="year-buttons"></div>
+      <div id="factionCompare" class="chart"></div>
+      <div id="newVsTraditional" class="chart"></div>
+      <div class="table-wrap">
+        <h3>TOP10 厂商年度表现表</h3>
+        <div id="yearButtons" class="year-buttons"></div>
+        <table id="topTable">
+          <thead><tr><th>年份</th><th>厂商</th><th>年度销量</th><th>年度份额</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>3) 具体车型分析（当前数据限制说明）</h2>
+      <div class="notice">
+        <p>当前已接入车型月销与指导价区间数据，价格区间与销量关系可直接分析。</p>
+        <p>价格分档口径已配置为：低价(1-10万)、中低价(10-15万)、中价(15-25万)、中高价(25-35万)、高价(35万以上)。</p>
+        <p>车型分类（轿车/跑车/SUV）按官网口径维护在 <code>data/model_segment_mapping.csv</code>（字段：model, segment, source）。</p>
+      </div>
+      <div class="chart-grid two">
+        <div id="matrixBubble" class="chart"></div>
+        <div id="priceScatterPlaceholder" class="chart"></div>
+      </div>
+      <div class="table-wrap">
+        <h3>车型生命周期与分级映射说明</h3>
+        <table>
+          <thead><tr><th>能力项</th><th>当前状态</th><th>需要补充数据</th></tr></thead>
+          <tbody>
+            <tr><td>同一车型生命周期追踪</td><td>已支持（基于车型月销量）</td><td>可选补充：上市时间提升解读</td></tr>
+            <tr><td>价格区间与销量关系</td><td>已支持（基于车型指导价）</td><td>可选补充：成交价用于更贴近终端市场</td></tr>
+            <tr><td>轿车/跑车/SUV 分类</td><td>按映射表自动匹配</td><td>官网车型分类口径（维护 mapping 文件）</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>4) 新能源专题分析</h2>
+      <div class="chart-grid two">
+        <div id="nevPenetration" class="chart"></div>
+        <div id="electrificationCompare" class="chart"></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="./app.js"></script>
+</body>
+</html>
